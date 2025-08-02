@@ -1,0 +1,197 @@
+ body {
+   font-family: "Plus Jakarta Sans", sans-serif !important;
+   display: flex;
+   flex-direction: column;
+   min-height: 100vh;
+ }
+
+ .container {
+   flex: 1;
+ }
+
+ /* Navbar*/
+ .fa-compass {
+   color: #fe424d;
+   font-size: 2rem;
+ }
+
+ .navbar {
+   height: 5rem;
+ }
+
+ .nav-link {
+   color: #222222 !important;
+ }
+
+ /* footer*/
+ .footer {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   padding: 20px 40px;
+   font-size: 14px;
+   color: #222;
+   background-color: #f8f8f8;
+   border-top: 1px solid #ddd;
+   flex-wrap: wrap;
+ }
+
+ .footer-left span,
+ .footer-left a {
+   margin-right: 15px;
+   color: #222;
+   text-decoration: none;
+ }
+
+ .footer-left a:hover {
+   text-decoration: underline;
+ }
+
+ .footer-right a {
+   margin-left: 15px;
+   color: #222;
+   font-size: 18px;
+ }
+
+ .footer-right a:hover {
+   color: #555;
+ }
+
+ /* card stylings */
+ .card {
+   border: none !important;
+   margin-bottom: 2rem;
+ }
+
+ .card-img-top {
+   border-radius: 1rem !important;
+   width: 100% !important;
+   object-fit: cover !important;
+ }
+
+ .card-body {
+   padding: 0 !important;
+ }
+
+ .card-text p {
+   font-weight: 100 !important;
+ }
+
+ .listing-link {
+   text-decoration: none !important;
+ }
+
+ .card-img-overlay {
+   opacity: 0;
+ }
+
+ .card-img-overlay:hover {
+   opacity: 0.2;
+   background-color: #ffff;
+ }
+
+ /*Show*/
+ .listing-card {
+   border-radius: 8px;
+   overflow: hidden;
+   transition: transform .2s ease, box-shadow .2s ease;
+   max-width: 100%;
+ }
+
+ .listing-card:hover {
+   transform: translateY(-6px);
+   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+ }
+
+ .price-tag {
+   font-size: 1.25rem;
+   color: #2a9d8f;
+   font-weight: 600;
+ }
+
+ .location-tag {
+   font-size: 0.9rem;
+   color: #495057;
+ }
+
+ .location-tag i {
+   margin-right: 4px;
+   color: #6c757d;
+ }
+
+ .card-title {
+   font-family: 'Montserrat', sans-serif;
+   font-weight: 600;
+   color: #343a40;
+ }
+
+ .card-text {
+   font-family: 'Lato', sans-serif;
+   color: #6c757d;
+ }
+
+ @media (max-width: 576px) {
+   .listing-card .card-body {
+     padding: 1rem;
+   }
+
+   .location-tag {
+     font-size: 0.85rem;
+   }
+ }
+
+ /*Review Styling*/
+ /*star review*/
+ .star-rating {
+   display: inline-flex;
+   flex-direction: row-reverse;
+   justify-content: flex-end;
+   gap: 0.25rem;
+   margin-bottom: 1.5rem;
+ }
+
+ .star-rating input {
+   display: none;
+ }
+
+ .star-rating label {
+   font-size: 2rem;
+   color: #ccc;
+   cursor: pointer;
+   transition: color 0.2s;
+ }
+
+ /* Hover effect */
+ .star-rating label:hover,
+ .star-rating label:hover~label {
+   color: #ffcc00;
+ }
+
+ /* Checked star and those before it */
+ .star-rating input:checked~label {
+   color: #ffcc00;
+ }
+
+ .star-rating input:checked~label~label {
+   color: #ffcc00;
+ }
+
+ /*The review section*/
+.review-card {
+  border-radius: 0.75rem;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.review-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 1.5rem 2.5rem rgba(0,0,0,0.15);
+}
+.rating-text {
+  font-weight: 500;
+  color: #444;
+}
+.comment-text {
+  font-size: 1.05rem;
+  margin-bottom: 0;
+  color: #333;
+}
