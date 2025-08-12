@@ -12,30 +12,39 @@ const listingSchema = new Schema({
   },
   description: String,
   image: {
-    filename: {
-      type: String,
-      default: "default-image",
-    },
-    url: {
-      type: String,
-      set: (v) => (v && v.trim() !== "" ? v : DEFAULT_IMAGE_URL),
-      default: DEFAULT_IMAGE_URL,
-    },
+    url: String,
+    filename: String,
   },
   price: Number,
   location: String,
   country: String,
 
-  reviews:[
+  reviews: [
     {
-      type:Schema.Types.ObjectId,
-      ref:"Review",
+      type: Schema.Types.ObjectId,
+      ref: "Review",
     }
-  ]
+  ],
+  owner: {
+    type: Schema.Types.ObjectId,
+    ref: "User",
+  },
+  geometry: {
+    type: {
+      type: String, // Don't do `{ location: { type: String } }`
+      enum: ['Point'], // 'location.type' must be 'Point'
+      required: true
+    },
+    coordinates: {
+      type: [Number],
+      required: true
+    }
+  }
+
 });
 
-listingSchema.post("findOneAndDelete", async(listing)=>{
-  await Review.deleteMany({_id:{$in: listing.reviews}});
+listingSchema.post("findOneAndDelete", async (listing) => {
+  await Review.deleteMany({ _id: { $in: listing.reviews } });
 })
 
 const Listing = mongoose.model("Listing", listingSchema);

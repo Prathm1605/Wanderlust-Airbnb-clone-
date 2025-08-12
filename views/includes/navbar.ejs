@@ -1,14 +1,34 @@
 <nav class="navbar navbar-expand-md bg-body-tertiary sticky-top">
     <div class="container-fluid">
-        <a class="navbar-brand" href="/"><i class="fa-regular fa-compass"></i></a>
+        <a class="navbar-brand" href="/listings">
+            <i class="fa-regular fa-compass"></i>
+            <span class="ms-2">Explore</span>
+        </a>
+        
+        <!-- Search Bar -->
+        <div class="search-container mx-auto">
+            <div class="input-group" style="max-width: 400px;">
+                <input type="text" class="form-control" placeholder="Search destinations" id="searchInput">
+                <button class="btn btn-danger" type="button" id="searchBtn">
+                    <i class="fas fa-search"></i>
+                    Search
+                </button>
+            </div>
+        </div>
+        
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-            <div class="navbar-nav">
-                <a class="nav-link active" aria-current="page" href="/">Home</a>
-                <a class="nav-link" href="/listings">All listings</a>
-                <a class="nav-link" href="/listings/new">Add new listing</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/listings/new">Airbnb your home</a>
+                <% if(!currUser) {%>
+                <a class="nav-link" href="/signup"><b>Sign up</b></a>
+                <a class="nav-link" href="/login"><b>Log in</b></a>
+                <% } %>
+                <% if(currUser) {%>
+                <a class="nav-link" href="/logout">logout</a>
+                <% } %>
             </div>
         </div>
     </div>
