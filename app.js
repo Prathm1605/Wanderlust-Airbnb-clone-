@@ -21,6 +21,7 @@ const LocalStrategy = require("passport-local");
 const user = require("./models/user.js");
 const dbUrl = process.env.ATLAS_DBURL;
 
+console.log(dbUrl);
 
 main()
   .then(() => {
@@ -68,6 +69,18 @@ app.use(express.urlencoded({ extended: true }))
 
 app.engine("ejs", ejsMate);
 
+// =================================================================
+// ✅ ADDED: Middleware to force HTTPS in production
+// This checks if the request is not secure (by checking the header
+// set by Render's proxy) and redirects it to the HTTPS version.
+// =================================================================
+app.use((req, res, next) => {
+  if (process.env.NODE_ENV === "production" && req.headers['x-forwarded-proto'] !== 'https') {
+    return res.redirect('https://' + req.headers.host + req.url);
+  }
+  next();
+});
+
 
 // 1. Session middleware must be set up first
 app.use(session(sessionOption));
@@ -78,7 +91,7 @@ app.use(passport.initialize());
 // 4. Enable persistent login sessions
 app.use(passport.session());
 // 5. Set up Passport strategy
-passport.use(user.createStrategy()); // ✅ Use this with passport-local-mongoose
+passport.use(user.createStrategy());
 // 6. Serialize and deserialize user
 passport.serializeUser(user.serializeUser());
 passport.deserializeUser(user.deserializeUser());
@@ -89,6 +102,10 @@ app.use((req, res, next) => {
   res.locals.currUser = req.user;
   next();
 })
+
+app.get("/", (req, res) => {
+  res.redirect("/listings");
+});
 
 app.get("/demouser", async (req, res) => {
   let fakeUser = new user({
